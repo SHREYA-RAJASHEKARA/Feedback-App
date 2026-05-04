@@ -1,0 +1,15 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  script:
+    - echo "Building Docker Image"
+    - docker build -t feedback-app .
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Running Container"
+    - docker run -d -p 5000:5000 feedback-app

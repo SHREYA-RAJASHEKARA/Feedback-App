@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback Dashboard</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #1e1e2f;
+    color: white;
+    text-align: center;
+}
+
+/* Highlight latest */
+.card:first-child {
+   border: 2px solid gold;
+}
+
+.card {
+    background: #2e2e3f;
+    padding: 15px;
+    margin: 15px auto;
+    width: 300px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.stars {
+    color: gold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📊 Feedback Dashboard</h1>
+
+<!-- Total count -->
+<h3>Total Feedback: {{ feedback_list|length }}</h3>
+
+{% for item in feedback_list %}
+<div class="card">
+<b>{{ item.name }}</b><br>
+{{ item.feedback }}<br>
+
+<div class="stars">
+{% for i in range(item.rating|int) %}
+⭐
+{% endfor %}
+</div>
+
+<small>{{ item.time }}</small>
+</div>
+{% endfor %}
+
+</body>
+</html>

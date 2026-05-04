@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback App</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    text-align: center;
+    color: white;
+}
+
+.container {
+    background: white;
+    color: black;
+    padding: 25px;
+    margin: 50px auto;
+    width: 320px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+input, textarea, select {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #4facfe;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #007bff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💬 Feedback App</h1>
+
+<div class="container">
+<form action="/submit?success=true" method="post">
+
+<!-- Autofocus added -->
+<input type="text" name="name" placeholder="Your Name" required autofocus>
+
+<!-- Better placeholder -->
+<textarea id="feedback" name="feedback" placeholder="Tell us what you liked or what can improve..." required></textarea>
+
+<!-- Character counter -->
+<p id="count">0 / 200</p>
+
+<!-- Existing rating -->
+<select name="rating" required>
+<option value="">Select Rating</option>
+<option value="1">⭐ 1 - Poor</option>
+<option value="2">⭐⭐ 2 - Fair</option>
+<option value="3">⭐⭐⭐ 3 - Good</option>
+<option value="4">⭐⭐⭐⭐ 4 - Very Good</option>
+<option value="5">⭐⭐⭐⭐⭐ 5 - Excellent</option>
+</select>
+
+<!-- NEW: Category -->
+<select name="category">
+<option>Suggestion</option>
+<option>Bug Report</option>
+<option>Complaint</option>
+<option>Appreciation</option>
+</select>
+
+<!-- NEW: Mood -->
+<select name="mood">
+<option>😊 Happy</option>
+<option>😐 Neutral</option>
+<option>😞 Unhappy</option>
+</select>
+
+<button type="submit">Submit</button>
+
+</form>
+</div>
+
+<p><a href="/admin" style="color:white;">📊 View Feedback</a></p>
+
+<!-- Footer -->
+<p style="margin-top:20px;">Built with Flask 🚀</p>
+
+<!-- Character counter script -->
+<script>
+const feedback = document.getElementById("feedback");
+const count = document.getElementById("count");
+
+feedback.addEventListener("input", () => {
+    count.innerText = feedback.value.length + " / 200";
+});
+</script>
+
+<!-- Success popup -->
+<script>
+if(window.location.search.includes("success")){
+    alert("Feedback Submitted Successfully!");
+}
+</script>
+
+</body>
+</html>
