@@ -1,57 +1,77 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Feedback Dashboard</title>
+    <title>Admin Panel</title>
 
-<style>
-body {
-    font-family: Arial;
-    background: #1e1e2f;
-    color: white;
-    text-align: center;
-}
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
 
-/* Highlight latest */
-.card:first-child {
-   border: 2px solid gold;
-}
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
 
-.card {
-    background: #2e2e3f;
-    padding: 15px;
-    margin: 15px auto;
-    width: 300px;
-    border-radius: 10px;
-    text-align: left;
-}
+        .card {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
 
-.stars {
-    color: gold;
-}
-</style>
+        .feedback {
+            background: #f4f4f4;
+            color: black;
+            padding: 15px;
+            margin-top: 10px;
+            border-left: 5px solid #4CAF50;
+            border-radius: 8px;
+        }
+
+        .rating {
+            color: orange;
+            font-weight: bold;
+        }
+
+        a {
+            color: white;
+        }
+    </style>
 </head>
 
 <body>
 
-<h1>📊 Feedback Dashboard</h1>
+<div class="container">
 
-<!-- Total count -->
-<h3>Total Feedback: {{ feedback_list|length }}</h3>
+    <h1>🛠 Admin Dashboard</h1>
 
-{% for item in feedback_list %}
-<div class="card">
-<b>{{ item.name }}</b><br>
-{{ item.feedback }}<br>
+    <div class="card">
+        <h3>Total Feedback: {{ total }}</h3>
+        <h3>Average Rating: ⭐ {{ avg_rating }}</h3>
+    </div>
 
-<div class="stars">
-{% for i in range(item.rating|int) %}
-⭐
-{% endfor %}
+    <div class="card">
+        <h2>All Feedback</h2>
+
+        {% for fb in feedbacks %}
+        <div class="feedback">
+            <b>{{ fb.name }}</b>
+            <p class="rating">⭐ {{ fb.rating }}</p>
+            <p>{{ fb.message }}</p>
+            <small>{{ fb.created_at }}</small>
+        </div>
+        {% endfor %}
+    </div>
+
+    <a href="/">← Back to User Page</a>
+
 </div>
-
-<small>{{ item.time }}</small>
-</div>
-{% endfor %}
 
 </body>
 </html>
