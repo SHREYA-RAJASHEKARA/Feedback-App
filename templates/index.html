@@ -1,116 +1,131 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Feedback App</title>
+    <title>Feedback App</title>
 
-<style>
-body {
-    font-family: Arial;
-    background: linear-gradient(to right, #4facfe, #00f2fe);
-    text-align: center;
-    color: white;
-}
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
 
-.container {
-    background: white;
-    color: black;
-    padding: 25px;
-    margin: 50px auto;
-    width: 320px;
-    border-radius: 12px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.2);
-}
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
 
-input, textarea, select {
-    width: 90%;
-    padding: 10px;
-    margin: 10px 0;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-}
+        h1 {
+            text-align: center;
+        }
 
-button {
-    background: #4facfe;
-    color: white;
-    padding: 10px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
+        .card {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
 
-button:hover {
-    background: #007bff;
-}
-</style>
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .feedback {
+            background: #f4f4f4;
+            color: black;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border-left: 6px solid #4CAF50;
+        }
+
+        .rating {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .small {
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
 </head>
 
 <body>
 
-<h1>💬 Feedback App</h1>
-
 <div class="container">
-<form action="/submit?success=true" method="post">
 
-<!-- Autofocus added -->
-<input type="text" name="name" placeholder="Your Name" required autofocus>
+    <h1>🚀 Feedback App</h1>
 
-<!-- Better placeholder -->
-<textarea id="feedback" name="feedback" placeholder="Tell us what you liked or what can improve..." required></textarea>
+    <div class="stats">
+        <div class="card">📊 Total Feedback: {{ total }}</div>
+        <div class="card">⭐ Avg Rating: {{ avg_rating }}</div>
+    </div>
 
-<!-- Character counter -->
-<p id="count">0 / 200</p>
+    <div class="card">
+        <h2>Give Feedback</h2>
 
-<!-- Existing rating -->
-<select name="rating" required>
-<option value="">Select Rating</option>
-<option value="1">⭐ 1 - Poor</option>
-<option value="2">⭐⭐ 2 - Fair</option>
-<option value="3">⭐⭐⭐ 3 - Good</option>
-<option value="4">⭐⭐⭐⭐ 4 - Very Good</option>
-<option value="5">⭐⭐⭐⭐⭐ 5 - Excellent</option>
-</select>
+        <form action="/submit" method="POST">
+            <label>Name</label>
+            <input type="text" name="name" required>
 
-<!-- NEW: Category -->
-<select name="category">
-<option>Suggestion</option>
-<option>Bug Report</option>
-<option>Complaint</option>
-<option>Appreciation</option>
-</select>
+            <label>Feedback</label>
+            <textarea name="message" required></textarea>
 
-<!-- NEW: Mood -->
-<select name="mood">
-<option>😊 Happy</option>
-<option>😐 Neutral</option>
-<option>😞 Unhappy</option>
-</select>
+            <label>Rating</label>
+            <select name="rating" required>
+                <option value="1">⭐ 1</option>
+                <option value="2">⭐⭐ 2</option>
+                <option value="3">⭐⭐⭐ 3</option>
+                <option value="4">⭐⭐⭐⭐ 4</option>
+                <option value="5">⭐⭐⭐⭐⭐ 5</option>
+            </select>
 
-<button type="submit">Submit</button>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
 
-</form>
+    <h2>All Feedback</h2>
+
+    {% for fb in feedbacks %}
+    <div class="feedback">
+        <b>{{ fb.name }}</b>
+        <div class="rating">⭐ {{ fb.rating }}</div>
+        <p>{{ fb.message }}</p>
+        <div class="small">{{ fb.created_at }}</div>
+    </div>
+    {% endfor %}
+
 </div>
-
-<p><a href="/admin" style="color:white;">📊 View Feedback</a></p>
-
-<!-- Footer -->
-<p style="margin-top:20px;">Built with Flask 🚀</p>
-
-<!-- Character counter script -->
-<script>
-const feedback = document.getElementById("feedback");
-const count = document.getElementById("count");
-
-feedback.addEventListener("input", () => {
-    count.innerText = feedback.value.length + " / 200";
-});
-</script>
-
-<!-- Success popup -->
-<script>
-if(window.location.search.includes("success")){
-    alert("Feedback Submitted Successfully!");
-}
-</script>
 
 </body>
 </html>

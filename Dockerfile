@@ -4,6 +4,8 @@ WORKDIR /app
 
 COPY . .
 
-RUN pip install flask flask_sqlalchemy werkzeug
+RUN pip install --no-cache-dir -r requirements.txt
+
+EXPOSE 5000
 
 CMD ["python", "app.py"]
